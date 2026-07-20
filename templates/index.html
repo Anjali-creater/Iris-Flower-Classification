@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Iris Flower Classification</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+    <div class="logo">
+        🌸 Iris AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('history') }}">
+            History
+        </a>
+
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+        >
+            🌙 Dark Mode
+        </button>
+
+    </div>
+
+</nav>
+
+    <main class="page-container">
+
+        <section class="prediction-card">
+
+            <div class="card-header">
+                <span class="tag">Machine Learning Project</span>
+
+                <h1>Iris Flower Classification</h1>
+
+                <p>
+                    Enter the flower measurements below to predict
+                    whether it belongs to Setosa, Versicolor, or Virginica.
+                </p>
+            </div>
+
+            <form
+                id="predictionForm"
+                action="{{ url_for('predict') }}"
+                method="POST"
+            >
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="sepal_length">
+                            Sepal Length (cm)
+                        </label>
+
+                        <input
+                           type="number"
+                           id="sepal_length"
+                           name="sepal_length"
+                           step="0.1"
+                           min="0.1"
+                           placeholder="Example: 5.1"
+                           value="{{ form_values.sepal_length if form_values else '' }}"
+                           required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sepal_width">
+                            Sepal Width (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="sepal_width"
+                            name="sepal_width"
+                            step="0.1"
+                            min="0.1"
+                            placeholder="Example: 3.5"
+                            value="{{ form_values.sepal_width if form_values else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petal_length">
+                            Petal Length (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="petal_length"
+                            name="petal_length"
+                            step="0.1"
+                            min="0.1"
+                            placeholder="Example: 1.4"
+                            value="{{ form_values.petal_length if form_values else '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="petal_width">
+                            Petal Width (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="petal_width"
+                            name="petal_width"
+                            step="0.1"
+                            min="0.1"
+                            placeholder="Example: 0.2"
+                            value="{{ form_values.petal_width if form_values else '' }}"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predictButton">
+                    Predict Flower Species
+                </button>
+
+            </form>
+
+            {% if prediction_result %}
+
+<div class="result-box success-result">
+
+    <h2>
+        {{ prediction_result.emoji }}
+        Prediction Complete
+    </h2>
+
+    <br>
+
+    <h3>
+        {{ prediction_result.species }}
+    </h3>
+
+    <br>
+
+    {% if prediction_result.confidence %}
+
+    <p>
+        <strong>Confidence:</strong>
+        {{ prediction_result.confidence }}%
+    </p>
+
+    {% endif %}
+
+    <p>
+        <strong>Algorithm:</strong>
+        {{ prediction_result.model_name }}
+    </p>
+
+    <p>
+        <strong>Prediction Time:</strong>
+        {{ prediction_result.prediction_time }} sec
+    </p>
+
+    <br>
+
+    <h3>Description</h3>
+
+    <p>
+        {{ prediction_result.description }}
+    </p>
+
+    <br>
+
+    <h3>Characteristics</h3>
+
+    <ul>
+
+        {% for item in prediction_result.characteristics %}
+
+        <li>✔ {{ item }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endif %}
+
+            {% if error_message %}
+                <div class="result-box error-result">
+                    <h2>Unable to Predict</h2>
+                    <p>{{ error_message }}</p>
+                </div>
+            {% endif %}
+
+            <div class="sample-values">
+                <h3>Sample values for testing</h3>
+
+                <p>
+                    Sepal Length: 5.1,
+                    Sepal Width: 3.5,
+                    Petal Length: 1.4,
+                    Petal Width: 0.2
+                </p>
+            </div>
+
+<div
+    style="
+        margin-top:30px;
+        text-align:center;
+    "
+>
+
+    <a href="{{ url_for('history') }}">
+
+        <button type="button">
+
+            View Prediction History
+
+        </button>
+
+    </a>
+
+</div>
+
+        </section>
+
+    </main>
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+    ></script>
+
+</body>
+</html>
